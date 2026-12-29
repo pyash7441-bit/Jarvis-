@@ -371,8 +371,8 @@ fun StudioScreen(
     if (showCameraRationale) {
         PermissionRationaleDialog(
             title = "Allow Camera access?",
-            message = "Jarvis needs Camera only when you open Camera Studio to scan QR codes, read text offline (EN/HI/MR), take timed photos, or ask about what the camera sees. A green CAMERA ON banner always shows while active.",
-            onAllow = {
+            explanation = "Jarvis needs Camera only when you open Camera Studio to scan QR codes, read text offline (EN/HI/MR), take timed photos, or ask about what the camera sees. A green CAMERA ON banner always shows while active.",
+            onConfirm = {
                 showCameraRationale = false
                 cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
             },
@@ -383,8 +383,8 @@ fun StudioScreen(
     if (showMicRationale) {
         PermissionRationaleDialog(
             title = "Allow Microphone for Voice Timer?",
-            message = "Jarvis listens briefly when you tap Voice Timer so you can say '3 seconds' or '10 seconds' hands-free.",
-            onAllow = {
+            explanation = "Jarvis listens briefly when you tap Voice Timer so you can say '3 seconds' or '10 seconds' hands-free.",
+            onConfirm = {
                 showMicRationale = false
                 micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
             },
@@ -396,7 +396,7 @@ fun StudioScreen(
         ConfirmDialog(
             title = "Confirm free AI upload",
             message = message,
-            confirmLabel = "Send",
+            confirmText = "Send",
             onConfirm = {
                 pendingConsent = null
                 action()

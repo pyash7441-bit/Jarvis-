@@ -256,7 +256,7 @@ fun WellnessFunScreen(
         ConfirmDialog(
             title = "Send notification to free AI?",
             message = "To draft a reply, this message from \"${n.title}\" will be sent to free Gemini AI. Sensitive OTP/bank alerts are already blocked.",
-            confirmLabel = "Draft Reply",
+            confirmText = "Draft Reply",
             onConfirm = {
                 viewModel.draftReplyAfterConsent(n)
                 pendingDraftNotif = null
@@ -268,8 +268,8 @@ fun WellnessFunScreen(
     if (showPhoneRationale) {
         PermissionRationaleDialog(
             title = "Allow Caller Name Announcer?",
-            message = "Jarvis needs READ_PHONE_STATE and READ_CALL_LOG only to look up incoming callers locally in your Contacts and speak their name. Numbers are never sent to AI. (Note: restricted on Google Play; for personal sideloaded use.)",
-            onAllow = {
+            explanation = "Jarvis needs READ_PHONE_STATE and READ_CALL_LOG only to look up incoming callers locally in your Contacts and speak their name. Numbers are never sent to AI. (Note: restricted on Google Play; for personal sideloaded use.)",
+            onConfirm = {
                 showPhoneRationale = false
                 phonePermLauncher.launch(
                     arrayOf(Manifest.permission.READ_PHONE_STATE, Manifest.permission.READ_CALL_LOG)
@@ -282,8 +282,8 @@ fun WellnessFunScreen(
     if (showActivityRationale) {
         PermissionRationaleDialog(
             title = "Allow Step Counter?",
-            message = "Jarvis uses your phone's built-in step counter sensor (zero cloud upload) to show today's steps.",
-            onAllow = {
+            explanation = "Jarvis uses your phone's built-in step counter sensor (zero cloud upload) to show today's steps.",
+            onConfirm = {
                 showActivityRationale = false
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     activityPermLauncher.launch(Manifest.permission.ACTIVITY_RECOGNITION)
@@ -296,8 +296,8 @@ fun WellnessFunScreen(
     if (showLocationRationale) {
         PermissionRationaleDialog(
             title = "Allow Location for reminders?",
-            message = "Jarvis reads your GPS only when saving or checking location reminders in foreground (no continuous background tracking).",
-            onAllow = {
+            explanation = "Jarvis reads your GPS only when saving or checking location reminders in foreground (no continuous background tracking).",
+            onConfirm = {
                 showLocationRationale = false
                 locationPermLauncher.launch(
                     arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)

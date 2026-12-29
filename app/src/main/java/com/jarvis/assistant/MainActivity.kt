@@ -82,9 +82,10 @@ class MainActivity : ComponentActivity() {
                     authInProgress = true
                     pendingAuthSuccess = onSuccess
                     val req = AuthenticationRequest.biometricRequest(
-                        title = title,
-                        authFallback = Fallback.DeviceCredential
+                        title,
+                        Fallback.DeviceCredential,
                     ) {
+                        setMinStrength(AuthenticationRequest.Biometric.Strength.Class2)
                         setIsConfirmationRequired(false)
                     }
                     authLauncher.launch(req)

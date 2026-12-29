@@ -25,7 +25,7 @@ class CurrencySkill : JarvisSkill {
             name = toolName,
             description = description,
             parameters = mapOf(
-                "amount" to Schema.number(description = "Amount to convert."),
+                "amount" to Schema.double(description = "Amount to convert."),
                 "from_currency" to Schema.string(description = "3-letter ISO currency code like USD, INR, EUR, GBP."),
                 "to_currency" to Schema.string(description = "Target 3-letter ISO currency code.")
             )

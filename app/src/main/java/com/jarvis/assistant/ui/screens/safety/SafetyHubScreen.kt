@@ -205,8 +205,8 @@ fun SafetyHubScreen(
     if (showMicRationale) {
         PermissionRationaleDialog(
             title = "Allow Microphone for Wake Listener?",
-            message = "Jarvis shows a persistent 'MIC ACTIVE' notification whenever the wake-word foreground service runs.",
-            onAllow = {
+            explanation = "Jarvis shows a persistent 'MIC ACTIVE' notification whenever the wake-word foreground service runs.",
+            onConfirm = {
                 showMicRationale = false
                 micLauncher.launch(Manifest.permission.RECORD_AUDIO)
             },
@@ -218,7 +218,7 @@ fun SafetyHubScreen(
         ConfirmDialog(
             title = "Confirm delete",
             message = message,
-            confirmLabel = "Delete",
+            confirmText = "Delete",
             onConfirm = {
                 action()
                 pendingDelete = null

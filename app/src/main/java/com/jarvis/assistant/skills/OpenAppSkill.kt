@@ -56,6 +56,7 @@ class OpenAppSkill : JarvisSkill {
             return SkillResult("Please tell me which app to open.")
         }
         return launchByName(appName, context, requireExactOrAlias = false)
+            ?: SkillResult("I couldn't find an app named \"$appName\" on your phone.")
     }
 
     private fun extractAppName(raw: String): String? {

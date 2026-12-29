@@ -349,7 +349,7 @@ fun LifeScreen(
         ConfirmDialog(
             title = "Confirm delete",
             message = message,
-            confirmLabel = "Delete",
+            confirmText = "Delete",
             onConfirm = {
                 action()
                 pendingDeleteConfirm = null
@@ -362,7 +362,7 @@ fun LifeScreen(
         ConfirmDialog(
             title = "Send note to free Gemini AI?",
             message = "To generate flashcards, the text of \"${note.title}\" will be sent to the Gemini free tier. Avoid sending passwords, OTPs, or private secrets.",
-            confirmLabel = "Generate",
+            confirmText = "Generate",
             onConfirm = {
                 viewModel.generateFlashcardsFromNote(note)
                 pendingFlashcardNote = null
@@ -375,7 +375,7 @@ fun LifeScreen(
         ConfirmDialog(
             title = "Send photo to free Gemini AI?",
             message = "Your selected photo will be resized and sent to Gemini Developer API (free tier) to explain the homework. Do not send personal IDs, faces, or private documents.",
-            confirmLabel = "Send & Explain",
+            confirmText = "Send & Explain",
             onConfirm = {
                 showHomeworkConsentDialog = false
                 viewModel.explainHomeworkAfterConsent()
@@ -388,7 +388,7 @@ fun LifeScreen(
         ConfirmDialog(
             title = "Participant consent required",
             message = "Confirm that EVERYONE in this meeting agreed to be recorded. Recording without consent may be illegal. Audio stays private on your phone unless you choose to summarize it.",
-            confirmLabel = "Everyone Agreed · Record",
+            confirmText = "Everyone Agreed · Record",
             onConfirm = {
                 showMeetingConsentDialog = false
                 viewModel.startConsentedMeetingRecording()
@@ -401,7 +401,7 @@ fun LifeScreen(
         ConfirmDialog(
             title = "Send audio to free Gemini AI?",
             message = "The audio recording \"${meeting.title}\" (${meeting.durationSec}s, max 15 MB) will be sent to Gemini free tier to create a summary. Only proceed if everyone agreed and no sensitive secrets were discussed.",
-            confirmLabel = "Summarize",
+            confirmText = "Summarize",
             onConfirm = {
                 viewModel.summarizeMeetingAfterConsent(meeting)
                 pendingSummarizeMeeting = null
@@ -413,8 +413,8 @@ fun LifeScreen(
     if (showNotifRationale) {
         PermissionRationaleDialog(
             title = "Allow reminder notifications?",
-            message = "Jarvis uses notification permission only to alert you for water, habit, and sleep reminders you create.",
-            onAllow = {
+            explanation = "Jarvis uses notification permission only to alert you for water, habit, and sleep reminders you create.",
+            onConfirm = {
                 showNotifRationale = false
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -427,8 +427,8 @@ fun LifeScreen(
     if (showLocationRationale) {
         PermissionRationaleDialog(
             title = "Allow Location for parking pin?",
-            message = "Jarvis reads your GPS only when you tap 'Save with GPS' so it can pin where you parked. Location is stored locally on your phone.",
-            onAllow = {
+            explanation = "Jarvis reads your GPS only when you tap 'Save with GPS' so it can pin where you parked. Location is stored locally on your phone.",
+            onConfirm = {
                 showLocationRationale = false
                 locationPermissionLauncher.launch(
                     arrayOf(
@@ -444,8 +444,8 @@ fun LifeScreen(
     if (showMicRationale) {
         PermissionRationaleDialog(
             title = "Allow Microphone to record?",
-            message = "Jarvis needs microphone access only when you explicitly start a consented meeting recording or tap the voice button.",
-            onAllow = {
+            explanation = "Jarvis needs microphone access only when you explicitly start a consented meeting recording or tap the voice button.",
+            onConfirm = {
                 showMicRationale = false
                 micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
             },

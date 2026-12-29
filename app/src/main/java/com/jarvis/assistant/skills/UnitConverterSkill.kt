@@ -22,7 +22,7 @@ class UnitConverterSkill : JarvisSkill {
             name = toolName,
             description = description,
             parameters = mapOf(
-                "value" to Schema.number(description = "Numeric value to convert."),
+                "value" to Schema.double(description = "Numeric value to convert."),
                 "from_unit" to Schema.string(description = "Source unit symbol (e.g. km, miles, kg, lb, c, f, l, gal, gb, mb)."),
                 "to_unit" to Schema.string(description = "Target unit symbol.")
             )
