@@ -4,7 +4,7 @@
 # (To jump to Compose BOM 2026.12.00 later, raise compileSdk to 37 and AGP to 9.2.0+.)
 agp = "9.1.1"
 kotlin = "2.2.10"
-ksp = "2.3.5"
+ksp = "2.3.16"
 coreKtx = "1.17.0"
 activityCompose = "1.12.4"
 lifecycle = "2.10.0"
