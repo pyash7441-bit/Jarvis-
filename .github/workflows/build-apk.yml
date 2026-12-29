@@ -1,0 +1,102 @@
+name: Build Jarvis APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - build-apk
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK (API 36)
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK platform 36 & build-tools
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Set up Gradle 9.3.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Configure Firebase google-services.json
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            echo "$GOOGLE_SERVICES_JSON" > app/google-services.json
+            echo "FIREBASE_MODE=configured" >> "$GITHUB_ENV"
+            echo "Using real GOOGLE_SERVICES_JSON from GitHub Secrets."
+          else
+            echo "FIREBASE_MODE=unconfigured_placeholder" >> "$GITHUB_ENV"
+            echo "::warning::GOOGLE_SERVICES_JSON secret not set. Building with non-secret placeholder so all offline/RSS/camera/safety features compile and work; add GOOGLE_SERVICES_JSON secret to enable Gemini AI."
+            cat << 'EOF' > app/google-services.json
+          {
+            "project_info": {
+              "project_number": "000000000000",
+              "project_id": "jarvis-unconfigured-placeholder",
+              "storage_bucket": "jarvis-unconfigured-placeholder.appspot.com"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
+                  "android_client_info": {
+                    "package_name": "com.jarvis.assistant"
+                  }
+                },
+                "oauth_client": [],
+                "api_key": [
+                  {
+                    "current_key": "UNCONFIGURED_ADD_REAL_FIREBASE_KEY"
+                  }
+                ],
+                "services": {
+                  "appinvite_service": {
+                    "other_platform_oauth_client": []
+                  }
+                }
+              }
+            ],
+            "configuration_version": "1"
+          }
+          EOF
+          fi
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --stacktrace --no-daemon
+
+      - name: Upload downloadable APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Build Summary
+        run: |
+          echo "### Jarvis Debug APK Ready" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Firebase mode:** \`$FIREBASE_MODE\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Download:** Scroll down to **Artifacts → jarvis-debug-apk** on this run page." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$FIREBASE_MODE" != "configured" ]; then
+            echo "- **To enable Gemini AI:** Add your real \`google-services.json\` contents as a repository secret named \`GOOGLE_SERVICES_JSON\` under **Settings → Secrets and variables → Actions**, then re-run this workflow." >> "$GITHUB_STEP_SUMMARY"
+          fi
